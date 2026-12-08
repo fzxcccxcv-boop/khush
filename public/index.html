@@ -1,0 +1,2491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Happy Birthday Khushi ✨🎂</title>
+
+  <!-- Google Fonts: Great Vibes / Playfair Display for festive headings & Plus Jakarta Sans for clean mobile UI -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. CSS VARIABLES & RESET (MOBILE-FIRST DESIGN TOKENS)
+       ========================================================================== */
+    :root {
+      --bg-deep: #0b0618;
+      --accent-pink: #ff5ca8;
+      --accent-rose: #ff85b3;
+      --accent-gold: #ffd166;
+      --accent-violet: #9d4edd;
+      --accent-cyan: #4cc9f0;
+      --glass-bg: rgba(20, 12, 40, 0.56);
+      --glass-border: rgba(255, 255, 255, 0.18);
+      --glass-highlight: rgba(255, 255, 255, 0.35);
+      --text-main: #ffffff;
+      --text-muted: rgba(255, 240, 248, 0.8);
+      --overlay-dim: 0.25;
+      --safe-top: env(safe-area-inset-top, 12px);
+      --safe-bottom: env(safe-area-inset-bottom, 12px);
+      --font-script: 'Great Vibes', cursive;
+      --font-serif: 'Playfair Display', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background-color: var(--bg-deep);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      user-select: none;
+    }
+
+    /* ==========================================================================
+       2. MULTI-LAYERED ANIMATED BACKGROUND & CUSTOM WALLPAPER
+       ========================================================================== */
+    .bg-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    /* Default Colorful Animated Aurora & Festive Nebula */
+    .aurora-bg {
+      position: absolute;
+      inset: -25%;
+      background:
+        radial-gradient(circle at 20% 25%, rgba(255, 64, 152, 0.65) 0%, transparent 45%),
+        radial-gradient(circle at 80% 20%, rgba(131, 56, 236, 0.72) 0%, transparent 48%),
+        radial-gradient(circle at 75% 80%, rgba(255, 190, 11, 0.45) 0%, transparent 45%),
+        radial-gradient(circle at 25% 80%, rgba(58, 134, 255, 0.55) 0%, transparent 50%),
+        linear-gradient(135deg, #0d0521 0%, #240b36 35%, #4a1249 70%, #16092c 100%);
+      background-size: 160% 160%;
+      animation: auroraShift 16s ease-in-out infinite alternate;
+      transition: opacity 0.8s ease;
+    }
+
+    @keyframes auroraShift {
+      0% { transform: translate3d(-4%, -3%, 0) scale(1) rotate(0deg); }
+      50% { transform: translate3d(4%, 2%, 0) scale(1.06) rotate(3deg); }
+      100% { transform: translate3d(-2%, 4%, 0) scale(1.02) rotate(-2deg); }
+    }
+
+    /* Floating Glowing Bokeh Orbs */
+    .bokeh-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(28px);
+      opacity: 0.55;
+      animation: floatOrb var(--dur, 14s) ease-in-out infinite alternate;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate3d(0, 0, 0) scale(0.9); }
+      100% { transform: translate3d(var(--tx, 40px), var(--ty, -60px), 0) scale(1.2); }
+    }
+
+    /* Custom Owner Wallpaper Layer */
+    .custom-wallpaper {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      opacity: 0;
+      transform: scale(1.03);
+      transition: opacity 0.8s ease, transform 12s ease-out;
+    }
+
+    .custom-wallpaper.active {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* Dimmer overlay to guarantee crisp text contrast on any wallpaper */
+    .bg-dim-overlay {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(10, 5, 24, calc(var(--overlay-dim) * 0.7)), rgba(8, 4, 20, calc(var(--overlay-dim) + 0.15)));
+      transition: background 0.3s ease;
+    }
+
+    /* ==========================================================================
+       3. HTML5 CANVAS LAYERS (FIREWORKS & SAKURA BLOSSOMS)
+       ========================================================================== */
+    #fireworksCanvas, #sakuraCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    #fireworksCanvas { z-index: 2; }
+    #sakuraCanvas { z-index: 3; }
+
+    /* ==========================================================================
+       4. TOP FLOATING CONTROL BAR (STAGE DOTS, SOUND, REPLAY, OWNER GEAR)
+       ========================================================================== */
+    .top-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 20;
+      padding: calc(var(--safe-top) + 6px) 14px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .top-bar > * { pointer-events: auto; }
+
+    .pill-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(18, 10, 36, 0.55);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--glass-border);
+      padding: 5px 10px;
+      border-radius: 999px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    }
+
+    .stage-dot {
+      width: 24px;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.25);
+      border: none;
+      cursor: pointer;
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .stage-dot.active {
+      width: 34px;
+      background: linear-gradient(90deg, var(--accent-pink), var(--accent-gold));
+      box-shadow: 0 0 12px rgba(255, 92, 168, 0.8);
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--glass-border);
+      background: rgba(22, 12, 44, 0.62);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+    }
+
+    .icon-btn:active { transform: scale(0.91); }
+    .icon-btn:hover { border-color: var(--accent-rose); background: rgba(255, 92, 168, 0.25); }
+
+    .icon-btn.sound-active {
+      border-color: var(--accent-gold);
+      box-shadow: 0 0 14px rgba(255, 209, 102, 0.45);
+    }
+
+    /* ==========================================================================
+       5. MAIN STAGE VIEWPORT & 3-STAGE CINEMATIC TRANSITIONS
+       ========================================================================== */
+    .stage-container {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: calc(var(--safe-top) + 52px) 14px calc(var(--safe-bottom) + 14px);
+    }
+
+    .stage-view {
+      position: absolute;
+      inset: calc(var(--safe-top) + 52px) 14px calc(var(--safe-bottom) + 14px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(24px) scale(0.95);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                  visibility 0.85s;
+      pointer-events: none;
+    }
+
+    .stage-view.active {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    /* ==========================================================================
+       6. STAGE 1 & STAGE 2: GLASSMORPHISM GREETING CARDS
+       ========================================================================== */
+    .hero-card {
+      position: relative;
+      width: 100%;
+      max-width: 560px;
+      padding: clamp(26px, 6vw, 46px) clamp(20px, 5vw, 38px);
+      border-radius: 30px;
+      background: linear-gradient(145deg, rgba(35, 16, 62, 0.62), rgba(16, 8, 34, 0.72));
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.45),
+        inset 0 1px 1px rgba(255, 255, 255, 0.35),
+        0 0 40px rgba(255, 92, 168, 0.22);
+      text-align: center;
+      overflow: hidden;
+    }
+
+    /* Animated Iridescent Border Shimmer */
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: -2px;
+      border-radius: 32px;
+      padding: 2px;
+      background: linear-gradient(120deg, #ff5ca8, #ffd166, #9d4edd, #4cc9f0, #ff5ca8);
+      background-size: 300% 300%;
+      animation: borderFlow 6s linear infinite;
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    @keyframes borderFlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .badge-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      background: rgba(255, 209, 102, 0.14);
+      border: 1px solid rgba(255, 209, 102, 0.35);
+      margin-bottom: 16px;
+    }
+
+    .stage1-title {
+      font-family: var(--font-script);
+      font-size: clamp(2.6rem, 10vw, 4.4rem);
+      line-height: 1.2;
+      background: linear-gradient(135deg, #ffffff 10%, #ffb3d9 50%, #ffd166 90%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 4px 18px rgba(255, 92, 168, 0.45));
+      margin-bottom: 14px;
+    }
+
+    .animated-word {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(16px) scale(0.92);
+      animation: wordPop 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes wordPop {
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .stage2-heading {
+      font-family: var(--font-script);
+      font-size: clamp(2.5rem, 9.5vw, 4.2rem);
+      line-height: 1.15;
+      background: linear-gradient(120deg, #ffd166, #ff6bcb, #ffffff, #ffd166);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: textShine 3.5s linear infinite;
+      margin-bottom: 14px;
+    }
+
+    @keyframes textShine {
+      to { background-position: 220% center; }
+    }
+
+    .stage2-body {
+      font-family: var(--font-serif);
+      font-size: clamp(1.08rem, 4.2vw, 1.38rem);
+      line-height: 1.65;
+      color: #fff6fb;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+      margin-bottom: 22px;
+    }
+
+    .next-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 22px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: linear-gradient(135deg, rgba(255, 92, 168, 0.85), rgba(157, 78, 221, 0.85));
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(255, 92, 168, 0.38);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .next-pill-btn:active { transform: scale(0.95); }
+
+    /* ==========================================================================
+       7. STAGE 3: CENTERPIECE ANIMATED PHOTO & MUSIC SLIDESHOW WINDOW
+       ========================================================================== */
+    .slideshow-shell {
+      width: 100%;
+      max-width: 540px;
+      height: 100%;
+      max-height: 760px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      border-radius: 28px;
+      padding: 12px;
+      background: linear-gradient(160deg, rgba(28, 14, 52, 0.68), rgba(13, 7, 28, 0.8));
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow:
+        0 25px 60px rgba(0, 0, 0, 0.55),
+        0 0 36px rgba(255, 92, 168, 0.2);
+      position: relative;
+    }
+
+    /* Header inside slideshow window */
+    .ss-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2px 4px;
+      gap: 8px;
+    }
+
+    .ss-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .ss-title {
+      font-family: var(--font-script);
+      font-size: 1.65rem;
+      line-height: 1;
+      background: linear-gradient(90deg, #ffd166, #ff85b3);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      white-space: nowrap;
+    }
+
+    .ss-counter {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--accent-gold);
+    }
+
+    .ss-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mini-chip-btn {
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 209, 102, 0.4);
+      background: linear-gradient(135deg, rgba(255, 92, 168, 0.35), rgba(255, 209, 102, 0.25));
+      color: #fff;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: transform 0.18s ease;
+    }
+
+    .mini-chip-btn:active { transform: scale(0.93); }
+
+    /* Main Photo Frame */
+    .ss-viewport {
+      position: relative;
+      flex: 1;
+      min-height: 240px;
+      width: 100%;
+      border-radius: 22px;
+      overflow: hidden;
+      background: #0d061d;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.6);
+      perspective: 1200px;
+      touch-action: pan-y;
+    }
+
+    .slide-item {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transform: scale(1.06);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
+    .slide-item.active {
+      opacity: 1;
+      transform: scale(1);
+      pointer-events: auto;
+      z-index: 2;
+    }
+
+    /* Transition Variants */
+    .ss-viewport[data-transition="flip"] .slide-item {
+      transform: rotateY(-28deg) scale(0.92);
+    }
+    .ss-viewport[data-transition="flip"] .slide-item.active {
+      transform: rotateY(0deg) scale(1);
+    }
+
+    .ss-viewport[data-transition="zoom"] .slide-item {
+      transform: scale(1.18);
+    }
+    .ss-viewport[data-transition="zoom"] .slide-item.active {
+      transform: scale(1);
+    }
+
+    .slide-media {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      animation: kenBurns 12s ease-in-out infinite alternate;
+    }
+
+    @keyframes kenBurns {
+      0% { transform: scale(1) translate3d(0, 0, 0); }
+      100% { transform: scale(1.08) translate3d(-1.5%, -1.5%, 0); }
+    }
+
+    /* Subtle Gradient Caption Overlay at bottom of photo */
+    .slide-caption-bar {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 34px 16px 14px;
+      background: linear-gradient(to top, rgba(8, 4, 20, 0.88) 0%, rgba(8, 4, 20, 0.45) 60%, transparent 100%);
+      z-index: 4;
+      text-align: center;
+    }
+
+    .slide-caption-text {
+      font-family: var(--font-serif);
+      font-size: clamp(0.95rem, 3.6vw, 1.15rem);
+      color: #fff;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+    }
+
+    /* Left/Right Glass Navigation Arrows */
+    .nav-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 5;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(15, 8, 32, 0.52);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .nav-arrow:active { transform: translateY(-50%) scale(0.9); }
+    .nav-arrow.prev { left: 10px; }
+    .nav-arrow.next { right: 10px; }
+
+    /* Thumbnail / Dot Strip */
+    .ss-dots-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 2px 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .ss-dots-row::-webkit-scrollbar { display: none; }
+
+    .ss-thumb-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 2px solid transparent;
+      opacity: 0.55;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.25s ease;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .ss-thumb-dot.active {
+      opacity: 1;
+      border-color: var(--accent-gold);
+      transform: scale(1.1);
+      box-shadow: 0 0 10px rgba(255, 209, 102, 0.5);
+    }
+
+    .ss-thumb-dot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Integrated Music Player Bar */
+    .music-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .music-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .equalizer {
+      display: flex;
+      align-items: flex-end;
+      gap: 2.5px;
+      height: 18px;
+      width: 18px;
+      flex-shrink: 0;
+    }
+
+    .eq-bar {
+      width: 3px;
+      height: 5px;
+      border-radius: 2px;
+      background: linear-gradient(to top, var(--accent-pink), var(--accent-gold));
+      transition: height 0.2s ease;
+    }
+
+    .music-bar.playing .eq-bar:nth-child(1) { animation: eqBounce 0.65s ease-in-out infinite alternate; }
+    .music-bar.playing .eq-bar:nth-child(2) { animation: eqBounce 0.45s ease-in-out 0.15s infinite alternate; }
+    .music-bar.playing .eq-bar:nth-child(3) { animation: eqBounce 0.75s ease-in-out 0.3s infinite alternate; }
+    .music-bar.playing .eq-bar:nth-child(4) { animation: eqBounce 0.52s ease-in-out 0.1s infinite alternate; }
+
+    @keyframes eqBounce {
+      0% { height: 4px; }
+      100% { height: 18px; }
+    }
+
+    .track-meta {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .track-title {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .track-sub {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    .music-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .m-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .m-btn.play-main {
+      width: 36px;
+      height: 36px;
+      background: linear-gradient(135deg, var(--accent-pink), var(--accent-violet));
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+
+    /* ==========================================================================
+       8. OWNER MANAGEMENT STUDIO MODAL (MOBILE-FIRST DRAWER)
+       ========================================================================== */
+    .owner-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(6, 3, 16, 0.78);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    .owner-modal-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    @media (min-width: 640px) {
+      .owner-modal-backdrop { align-items: center; padding: 20px; }
+    }
+
+    .owner-panel {
+      width: 100%;
+      max-width: 640px;
+      height: 88dvh;
+      max-height: 820px;
+      background: linear-gradient(170deg, #1b0e36 0%, #100722 100%);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 28px 28px 0 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.6);
+      transform: translateY(30px);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @media (min-width: 640px) {
+      .owner-panel { border-radius: 28px; height: 84dvh; }
+    }
+
+    .owner-modal-backdrop.open .owner-panel {
+      transform: translateY(0);
+    }
+
+    .owner-header {
+      padding: 16px 18px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .owner-header h2 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--accent-gold);
+    }
+
+    /* Tabs */
+    .owner-tabs {
+      display: flex;
+      gap: 6px;
+      padding: 10px 14px;
+      overflow-x: auto;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      scrollbar-width: none;
+    }
+    .owner-tabs::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--accent-pink), var(--accent-violet));
+      color: #fff;
+      border-color: transparent;
+    }
+
+    .owner-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      user-select: text;
+    }
+
+    .tab-pane { display: none; flex-direction: column; gap: 14px; }
+    .tab-pane.active { display: flex; }
+
+    .card-box {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 18px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card-box h3 {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .field-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .text-input, .textarea-input, .select-input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(10, 5, 22, 0.7);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.88rem;
+    }
+
+    .textarea-input { min-height: 76px; resize: vertical; }
+    .json-editor-area {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.76rem;
+      min-height: 180px;
+      line-height: 1.45;
+    }
+
+    .upload-dropzone {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 18px 12px;
+      border: 1.5px dashed rgba(255, 133, 179, 0.55);
+      border-radius: 16px;
+      background: rgba(255, 92, 168, 0.08);
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .action-btn {
+      padding: 9px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .action-btn.primary {
+      background: linear-gradient(135deg, var(--accent-pink), var(--accent-violet));
+      border-color: transparent;
+    }
+
+    .action-btn.danger {
+      background: rgba(239, 68, 68, 0.22);
+      border-color: rgba(239, 68, 68, 0.5);
+      color: #fca5a5;
+    }
+
+    /* Media List Items inside Owner Studio */
+    .media-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .media-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px;
+      border-radius: 14px;
+      background: rgba(0, 0, 0, 0.32);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .media-thumb {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      object-fit: cover;
+      flex-shrink: 0;
+      background: #221144;
+    }
+
+    .media-row-body {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .media-row-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .sm-icon-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      font-size: 0.78rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: calc(var(--safe-bottom) + 18px);
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      z-index: 90;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: rgba(22, 12, 46, 0.92);
+      border: 1px solid var(--accent-gold);
+      color: #fff;
+      font-size: 0.84rem;
+      font-weight: 600;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      white-space: nowrap;
+      max-width: 92vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       1. BACKGROUND LAYERS (ANIMATED AURORA, BOKEH ORBS & CUSTOM WALLPAPER)
+       ======================================================================== -->
+  <div class="bg-layer">
+    <div class="aurora-bg" id="auroraBg">
+      <div class="bokeh-orb" style="width: 240px; height: 240px; background: #ff5ca8; top: 10%; left: 8%; --tx: 55px; --ty: 45px; --dur: 15s;"></div>
+      <div class="bokeh-orb" style="width: 280px; height: 280px; background: #9d4edd; bottom: 12%; right: 6%; --tx: -60px; --ty: -50px; --dur: 18s;"></div>
+      <div class="bokeh-orb" style="width: 200px; height: 200px; background: #ffd166; top: 52%; left: 55%; --tx: -40px; --ty: 35px; --dur: 13s;"></div>
+    </div>
+    <div class="custom-wallpaper" id="customWallpaper"></div>
+    <div class="bg-dim-overlay" id="bgDimOverlay"></div>
+  </div>
+
+  <!-- ========================================================================
+       2. HTML5 CANVAS LAYERS: SKY-SHOT FIREWORKS & SAKURA CHERRY BLOSSOMS
+       ======================================================================== -->
+  <canvas id="fireworksCanvas"></canvas>
+  <canvas id="sakuraCanvas"></canvas>
+
+  <!-- ========================================================================
+       3. TOP FLOATING NAVIGATION & OWNER CONTROLS
+       ======================================================================== -->
+  <header class="top-bar">
+    <!-- Stage Progress Dots -->
+    <div class="pill-group" role="tablist" aria-label="Celebration Stages">
+      <button class="stage-dot active" data-stage="1" title="Greeting" aria-label="Stage 1: Greeting"></button>
+      <button class="stage-dot" data-stage="2" title="Birthday Wish & Sky Shots" aria-label="Stage 2: Birthday Wish"></button>
+      <button class="stage-dot" data-stage="3" title="Photo & Music Slideshow" aria-label="Stage 3: Slideshow"></button>
+    </div>
+
+    <!-- Right Quick Actions: Audio Toggle, Replay Sequence, Owner Studio -->
+    <div style="display: flex; align-items: center; gap: 8px;">
+      <button class="icon-btn" id="globalSoundBtn" title="Toggle Music & Firework Sound" aria-label="Toggle Sound">
+        <svg id="soundIconOn" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+        <svg id="soundIconOff" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <line x1="23" y1="9" x2="17" y2="15"></line>
+          <line x1="17" y1="9" x2="23" y2="15"></line>
+        </svg>
+      </button>
+
+      <button class="icon-btn" id="replayBtn" title="Replay Celebration Sequence" aria-label="Replay">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="1 4 1 10 7 10"></polyline>
+          <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+        </svg>
+      </button>
+
+      <button class="icon-btn" id="openOwnerBtn" title="Owner Studio (Wallpaper, Photos, Music & JSON)" aria-label="Owner Settings">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       4. MAIN 3-STAGE CINEMATIC CELEBRATION CONTAINER
+       ======================================================================== -->
+  <main class="stage-container">
+
+    <!-- STAGE 1: OPENING GREETING -->
+    <section class="stage-view active" id="stage1" aria-label="Opening Greeting">
+      <div class="hero-card">
+        <div class="badge-chip">🌸 A Special Surprise 🌸</div>
+        <h1 class="stage1-title" id="stage1TextDisplay">Hey Dear Khushi ..... ✨</h1>
+        <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 18px;">
+          Tap anywhere for sound &amp; magic ✨
+        </p>
+        <button class="next-pill-btn" id="toStage2Btn">
+          Continue <span>✨</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- STAGE 2: HAPPY BIRTHDAY KHUSHU + SKY-SHOT FIRECRACKERS -->
+    <section class="stage-view" id="stage2" aria-label="Birthday Wishes">
+      <div class="hero-card">
+        <div class="badge-chip">🎆 Celebration Time 🎂</div>
+        <h2 class="stage2-heading">Happy Birthday Khushu! 💖</h2>
+        <p class="stage2-body" id="stage2TextDisplay">
+          Wish you many many returns of the day! God bless you, be always happy and healthy! 🌸✨
+        </p>
+        <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;">
+          <button class="next-pill-btn" id="boostFireworksBtn" style="background: linear-gradient(135deg, #ff9f1c, #ff5ca8);">
+            Sky Shots 🎆
+          </button>
+          <button class="next-pill-btn" id="toStage3Btn">
+            Open Memories 📸
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 3: ANIMATED PHOTO & MUSIC SLIDESHOW WINDOW -->
+    <section class="stage-view" id="stage3" aria-label="Photo and Music Slideshow">
+      <div class="slideshow-shell">
+        <!-- Window Top Bar -->
+        <div class="ss-header">
+          <div class="ss-title-wrap">
+            <span class="ss-title">Khushi's Memories</span>
+            <span class="ss-counter" id="slideCounter">1 / 4</span>
+          </div>
+          <div class="ss-actions">
+            <button class="mini-chip-btn" id="ssFireworkBtn" title="Launch Sky Shots">🎆 Fire</button>
+            <button class="mini-chip-btn" id="ssPlayPauseBtn" title="Pause/Resume Slideshow">⏸ Pause</button>
+          </div>
+        </div>
+
+        <!-- Photo Viewport with Touch Swipe & Transitions -->
+        <div class="ss-viewport" id="ssViewport" data-transition="fade">
+          <div id="slidesContainer" style="width: 100%; height: 100%; position: relative;"></div>
+
+          <button class="nav-arrow prev" id="prevSlideBtn" aria-label="Previous Photo">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          </button>
+          <button class="nav-arrow next" id="nextSlideBtn" aria-label="Next Photo">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </button>
+        </div>
+
+        <!-- Thumbnail Strip -->
+        <div class="ss-dots-row" id="ssThumbStrip"></div>
+
+        <!-- Integrated Music Player Bar -->
+        <div class="music-bar" id="musicBar">
+          <div class="music-info">
+            <div class="equalizer" aria-hidden="true">
+              <span class="eq-bar"></span>
+              <span class="eq-bar"></span>
+              <span class="eq-bar"></span>
+              <span class="eq-bar"></span>
+            </div>
+            <div class="track-meta">
+              <div class="track-title" id="trackTitleDisplay">Birthday Melody (Built-in)</div>
+              <div class="track-sub" id="trackSubDisplay">Tap Play for Music 🎵</div>
+            </div>
+          </div>
+
+          <div class="music-controls">
+            <button class="m-btn" id="prevTrackBtn" title="Previous Song" aria-label="Previous Song">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="19 20 9 12 19 4 19 20"></polygon><line x1="5" y1="19" x2="5" y2="5" stroke="currentColor" stroke-width="2"></line></svg>
+            </button>
+            <button class="m-btn play-main" id="playPauseMusicBtn" title="Play/Pause Music" aria-label="Play or Pause Music">
+              <svg id="musicPlayIcon" width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+              <svg id="musicPauseIcon" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" style="display:none;"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
+            </button>
+            <button class="m-btn" id="nextTrackBtn" title="Next Song" aria-label="Next Song">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 4 15 12 5 20 5 4"></polygon><line x1="19" y1="5" x2="19" y2="19" stroke="currentColor" stroke-width="2"></line></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Hidden HTML5 Audio Player for Owner-Uploaded Music -->
+  <audio id="bgAudioPlayer" preload="auto"></audio>
+
+  <!-- ========================================================================
+       5. OWNER MANAGEMENT STUDIO MODAL (WALLPAPER, PHOTOS, MUSIC, MESSAGES, JSON)
+       ======================================================================== -->
+  <div class="owner-modal-backdrop" id="ownerModalBackdrop" aria-hidden="true">
+    <div class="owner-panel" role="dialog" aria-modal="true" aria-label="Owner Studio">
+      <div class="owner-header">
+        <h2>✨ Owner Studio — Khushi's Site</h2>
+        <button class="icon-btn" id="closeOwnerBtn" aria-label="Close Owner Studio" style="width:34px;height:34px;">✕</button>
+      </div>
+
+      <!-- Studio Navigation Tabs -->
+      <nav class="owner-tabs" role="tablist">
+        <button class="tab-btn active" data-tab="tabPhotos">📸 Photos</button>
+        <button class="tab-btn" data-tab="tabMusic">🎵 Music</button>
+        <button class="tab-btn" data-tab="tabWallpaper">🎨 Wallpaper &amp; FX</button>
+        <button class="tab-btn" data-tab="tabMessages">💌 Messages</button>
+        <button class="tab-btn" data-tab="tabJson">📦 JSON Config</button>
+      </nav>
+
+      <div class="owner-body">
+
+        <!-- TAB 1: PHOTOS MANAGER -->
+        <div class="tab-pane active" id="tabPhotos">
+          <div class="card-box">
+            <h3>Add Slideshow Photos</h3>
+            <label class="upload-dropzone" for="photoUploadInput">
+              <span>📸 Tap to Select Photos from Gallery</span>
+              <span style="font-size:0.75rem;color:var(--text-muted);font-weight:400;">Supports multiple JPG, PNG, WEBP images</span>
+            </label>
+            <input type="file" id="photoUploadInput" accept="image/*" multiple hidden />
+
+            <div class="btn-row">
+              <button class="action-btn" id="resetDefaultPhotosBtn">Restore Default Art Slides</button>
+            </div>
+          </div>
+
+          <div class="card-box">
+            <h3>Manage Slides (<span id="photoCountLabel">0</span>)</h3>
+            <div class="media-list" id="ownerPhotoList"></div>
+          </div>
+        </div>
+
+        <!-- TAB 2: MUSIC MANAGER -->
+        <div class="tab-pane" id="tabMusic">
+          <div class="card-box">
+            <h3>Upload Birthday Songs</h3>
+            <label class="upload-dropzone" for="musicUploadInput">
+              <span>🎵 Tap to Upload Music Files</span>
+              <span style="font-size:0.75rem;color:var(--text-muted);font-weight:400;">Supports MP3, WAV, OGG, M4A (saved offline in browser)</span>
+            </label>
+            <input type="file" id="musicUploadInput" accept="audio/*" multiple hidden />
+          </div>
+
+          <div class="card-box">
+            <h3>Playlist (<span id="trackCountLabel">0</span> custom tracks)</h3>
+            <p style="font-size:0.78rem;color:var(--text-muted);">
+              If no custom song is uploaded, a gentle built-in birthday chimes melody plays automatically when sound is enabled.
+            </p>
+            <div class="media-list" id="ownerMusicList"></div>
+          </div>
+        </div>
+
+        <!-- TAB 3: WALLPAPER & VISUAL EFFECTS -->
+        <div class="tab-pane" id="tabWallpaper">
+          <div class="card-box">
+            <h3>Background Wallpaper</h3>
+            <div class="btn-row">
+              <button class="action-btn primary" id="useAuroraBgBtn">🌈 Animated Aurora (Default)</button>
+              <button class="action-btn" id="useCustomBgBtn">🖼️ Custom Wallpaper</button>
+            </div>
+
+            <label class="upload-dropzone" for="wallpaperUploadInput" style="margin-top:4px;">
+              <span>🖼️ Upload Custom Background Wallpaper</span>
+              <span style="font-size:0.75rem;color:var(--text-muted);font-weight:400;">Automatically switches to Custom Wallpaper</span>
+            </label>
+            <input type="file" id="wallpaperUploadInput" accept="image/*" hidden />
+
+            <label class="field-label" style="margin-top:6px;">
+              <span>Background Dim Overlay</span>
+              <span id="dimValueLabel">25%</span>
+            </label>
+            <input type="range" id="dimRangeInput" min="0" max="75" value="25" />
+          </div>
+
+          <div class="card-box">
+            <h3>Sakura Blossoms &amp; Sky-Shot Crackers</h3>
+            <label class="field-label">
+              <span>Sakura Petal Density</span>
+              <span id="sakuraValueLabel">45 petals</span>
+            </label>
+            <input type="range" id="sakuraRangeInput" min="10" max="100" value="45" />
+
+            <label class="field-label">
+              <span>Sky-Shot Firework Intensity</span>
+              <span id="fireworkValueLabel">High</span>
+            </label>
+            <select class="select-input" id="fireworkIntensitySelect">
+              <option value="gentle">Gentle</option>
+              <option value="medium">Medium</option>
+              <option value="high" selected>High (Grand Celebration)</option>
+            </select>
+
+            <label class="field-label" style="margin-top:4px;">
+              <span>Slideshow Transition Effect</span>
+            </label>
+            <select class="select-input" id="slideTransitionSelect">
+              <option value="fade">Prism Smooth Fade + Ken Burns</option>
+              <option value="flip">3D Perspective Flip</option>
+              <option value="zoom">Cinema Zoom</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- TAB 4: MESSAGES & TIMING -->
+        <div class="tab-pane" id="tabMessages">
+          <div class="card-box">
+            <h3>Edit Celebration Messages</h3>
+            <label class="field-label"><span>Stage 1 Greeting Message</span></label>
+            <input type="text" class="text-input" id="stage1Input" value="Hey Dear Khushi ..... ✨" />
+
+            <label class="field-label"><span>Stage 2 Birthday Wish (Triggers Sky Shots)</span></label>
+            <textarea class="textarea-input" id="stage2Input">Happy Birthday Khushu! 🎂💖 Wish you many many returns of the day. God bless you, be always happy and healthy! 🌸✨</textarea>
+
+            <label class="field-label">
+              <span>Stage 1 Duration (seconds)</span>
+              <span id="s1DurLabel">4.5s</span>
+            </label>
+            <input type="range" id="s1DurInput" min="2" max="10" step="0.5" value="4.5" />
+
+            <label class="field-label">
+              <span>Stage 2 Birthday Wish Duration (seconds)</span>
+              <span id="s2DurLabel">7.0s</span>
+            </label>
+            <input type="range" id="s2DurInput" min="3" max="15" step="0.5" value="7.0" />
+
+            <label class="field-label">
+              <span>Slideshow Photo Interval (seconds)</span>
+              <span id="slideDurLabel">4.5s</span>
+            </label>
+            <input type="range" id="slideDurInput" min="2" max="12" step="0.5" value="4.5" />
+
+            <button class="action-btn primary" id="saveMessagesBtn">💾 Save Messages &amp; Timings</button>
+          </div>
+        </div>
+
+        <!-- TAB 5: JSON CONFIGURATION MANAGER -->
+        <div class="tab-pane" id="tabJson">
+          <div class="card-box">
+            <h3>JSON Backup, Transfer &amp; Live Editor</h3>
+            <p style="font-size:0.78rem;color:var(--text-muted);">
+              Export all owner settings, messages, wallpaper, photos, and music tracks as a portable <code>.json</code> file, or import an existing configuration.
+            </p>
+            <div class="btn-row">
+              <button class="action-btn primary" id="exportJsonBtn">⬇️ Export JSON File</button>
+              <label class="action-btn" for="importJsonInput" style="cursor:pointer;">⬆️ Import JSON File</label>
+              <input type="file" id="importJsonInput" accept=".json,application/json" hidden />
+              <button class="action-btn" id="refreshJsonBtn">🔄 Refresh View</button>
+            </div>
+
+            <textarea class="textarea-input json-editor-area" id="jsonEditorTextarea" spellcheck="false"></textarea>
+
+            <div class="btn-row">
+              <button class="action-btn primary" id="applyJsonBtn">✅ Apply JSON Changes</button>
+              <button class="action-btn" id="copyJsonBtn">📋 Copy JSON</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Feedback Pill -->
+  <div class="toast" id="toastMsg" role="status" aria-live="polite"></div>
+
+  <!-- ========================================================================
+       6. COMPLETE APPLICATION JAVASCRIPT (INDEXEDDB, CANVAS FX, AUDIO, UI)
+       ======================================================================== -->
+  <script>
+    (() => {
+      'use strict';
+
+      /* ----------------------------------------------------------------------
+         A. DEFAULT CELEBRATION ART SLIDES (SVG DATA URIs FOR INSTANT BEAUTY)
+         ---------------------------------------------------------------------- */
+      function createSvgArtSlide(title, subtitle, c1, c2, emoji) {
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000">
+          <defs>
+            <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="${c1}"/>
+              <stop offset="100%" stop-color="${c2}"/>
+            </linearGradient>
+            <radialGradient id="glow" cx="50%" cy="42%" r="48%">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.35"/>
+              <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect width="800" height="1000" fill="url(#g)"/>
+          <circle cx="400" cy="420" r="340" fill="url(#glow)"/>
+          <circle cx="150" cy="200" r="90" fill="#ffffff" fill-opacity="0.08"/>
+          <circle cx="660" cy="760" r="130" fill="#ffd166" fill-opacity="0.12"/>
+          <text x="400" y="420" font-size="150" text-anchor="middle" dominant-baseline="middle">${emoji}</text>
+          <text x="400" y="575" font-family="Georgia, serif" font-size="46" font-weight="bold" fill="#ffffff" text-anchor="middle">${title}</text>
+          <text x="400" y="635" font-family="sans-serif" font-size="26" fill="#ffe6f2" text-anchor="middle">${subtitle}</text>
+        </svg>`;
+        return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+      }
+
+      const DEFAULT_SLIDES = [
+        {
+          id: 'def-1',
+          caption: 'Happy Birthday Dear Khushi! May your smile shine forever ✨',
+          src: createSvgArtSlide('Happy Birthday Khushi', 'Shining Brighter Every Year', '#ff4d94', '#5a189a', '🎂')
+        },
+        {
+          id: 'def-2',
+          caption: 'Wishing you endless joy, laughter & magical moments 🌸',
+          src: createSvgArtSlide('Blooming Happiness', 'Surrounded by Love & Sakura', '#9d4edd', '#ff758f', '🌸')
+        },
+        {
+          id: 'def-3',
+          caption: 'May all your dreams take flight like sky-high fireworks 🎆',
+          src: createSvgArtSlide('Dream Big Khushu', 'Every Day a New Celebration', '#3a0ca3', '#f72585', '🎆')
+        },
+        {
+          id: 'def-4',
+          caption: 'Stay blessed, healthy, and always radiating positivity 💖',
+          src: createSvgArtSlide('God Bless You Always', 'Health, Peace & Endless Smiles', '#7209b7', '#ff9e00', '💖')
+        }
+      ];
+
+      /* ----------------------------------------------------------------------
+         B. APPLICATION STATE & INDEXEDDB PERSISTENCE
+         ---------------------------------------------------------------------- */
+      const DB_NAME = 'KhushiBirthdayAppDB';
+      const DB_VERSION = 1;
+      const STORE_NAME = 'appState';
+
+      const defaultState = {
+        stage1Text: 'Hey Dear Khushi ..... ✨',
+        stage2Text: 'Happy Birthday Khushu! 🎂💖 Wish you many many returns of the day. God bless you, be always happy and healthy! 🌸✨',
+        stage1Duration: 4.5,
+        stage2Duration: 7.0,
+        slideInterval: 4.5,
+        useCustomWallpaper: false,
+        customWallpaperData: '',
+        overlayDim: 25,
+        sakuraCount: 45,
+        fireworkIntensity: 'high',
+        slideTransition: 'fade',
+        photos: JSON.parse(JSON.stringify(DEFAULT_SLIDES)),
+        tracks: [] // { id, name, dataUrl }
+      };
+
+      let state = JSON.parse(JSON.stringify(defaultState));
+
+      function openDatabase() {
+        return new Promise((resolve, reject) => {
+          const req = indexedDB.open(DB_NAME, DB_VERSION);
+          req.onupgradeneeded = (e) => {
+            const db = e.target.result;
+            if (!db.objectStoreNames.contains(STORE_NAME)) {
+              db.createObjectStore(STORE_NAME);
+            }
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        });
+      }
+
+      async function saveStateToDB() {
+        try {
+          const db = await openDatabase();
+          const tx = db.transaction(STORE_NAME, 'readwrite');
+          tx.objectStore(STORE_NAME).put(state, 'mainConfig');
+        } catch (err) {
+          console.warn('IndexedDB save fallback:', err);
+        }
+      }
+
+      async function loadStateFromDB() {
+        try {
+          const db = await openDatabase();
+          return await new Promise((resolve) => {
+            const tx = db.transaction(STORE_NAME, 'readonly');
+            const req = tx.objectStore(STORE_NAME).get('mainConfig');
+            req.onsuccess = () => resolve(req.result || null);
+            req.onerror = () => resolve(null);
+          });
+        } catch (err) {
+          return null;
+        }
+      }
+
+      /* ----------------------------------------------------------------------
+         C. TOAST NOTIFICATION HELPER
+         ---------------------------------------------------------------------- */
+      const toastEl = document.getElementById('toastMsg');
+      let toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2800);
+      }
+
+      /* ----------------------------------------------------------------------
+         D. WEB AUDIO API: SYNTHESIZED FIREWORK SOUNDS + BIRTHDAY CHIMES + MP3
+         ---------------------------------------------------------------------- */
+      let audioCtx = null;
+      let isSoundEnabled = false;
+      let isMusicPlaying = false;
+      let currentTrackIndex = 0;
+      let builtInMelodyTimer = null;
+      let melodyStep = 0;
+
+      const bgAudioPlayer = document.getElementById('bgAudioPlayer');
+
+      function ensureAudioContext() {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) audioCtx = new Ctx();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+      }
+
+      // Realistic Sky-Shot Launch Whistle + Burst Boom
+      function playFireworkSound(type = 'burst') {
+        if (!isSoundEnabled) return;
+        ensureAudioContext();
+        if (!audioCtx) return;
+
+        const now = audioCtx.currentTime;
+        if (type === 'launch') {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(320, now);
+          osc.frequency.exponentialRampToValueAtTime(1150, now + 0.55);
+          gain.gain.setValueAtTime(0.04, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.58);
+          osc.connect(gain).connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.6);
+        } else {
+          // Filtered white noise explosion + sub bass thump
+          const bufferSize = audioCtx.sampleRate * 0.75;
+          const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+          const data = buffer.getChannelData(0);
+          for (let i = 0; i < bufferSize; i++) {
+            data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (audioCtx.sampleRate * 0.22));
+          }
+          const noise = audioCtx.createBufferSource();
+          noise.buffer = buffer;
+
+          const filter = audioCtx.createBiquadFilter();
+          filter.type = 'bandpass';
+          filter.frequency.setValueAtTime(750, now);
+          filter.Q.value = 0.8;
+
+          const gain = audioCtx.createGain();
+          gain.gain.setValueAtTime(0.18, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.72);
+
+          noise.connect(filter).connect(gain).connect(audioCtx.destination);
+          noise.start(now);
+        }
+      }
+
+      // Gentle Built-in Happy Birthday Chime Notes (Fallback when no MP3 uploaded)
+      const BIRTHDAY_NOTES = [
+        [261.63, 0.35], [261.63, 0.35], [293.66, 0.7], [261.63, 0.7], [349.23, 0.7], [329.63, 1.2],
+        [261.63, 0.35], [261.63, 0.35], [293.66, 0.7], [261.63, 0.7], [392.00, 0.7], [349.23, 1.2],
+        [261.63, 0.35], [261.63, 0.35], [523.25, 0.7], [440.00, 0.7], [349.23, 0.7], [329.63, 0.7], [293.66, 1.1],
+        [466.16, 0.35], [466.16, 0.35], [440.00, 0.7], [349.23, 0.7], [392.00, 0.7], [349.23, 1.3]
+      ];
+
+      function stopBuiltInMelody() {
+        clearTimeout(builtInMelodyTimer);
+        builtInMelodyTimer = null;
+      }
+
+      function playBuiltInMelodyStep() {
+        if (!isMusicPlaying || !isSoundEnabled || state.tracks.length > 0) return;
+        ensureAudioContext();
+        if (!audioCtx) return;
+
+        const [freq, dur] = BIRTHDAY_NOTES[melodyStep % BIRTHDAY_NOTES.length];
+        const now = audioCtx.currentTime;
+
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, now);
+
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.08, now + 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.0008, now + dur * 0.95);
+
+        osc.connect(gain).connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + dur);
+
+        melodyStep++;
+        builtInMelodyTimer = setTimeout(playBuiltInMelodyStep, dur * 650);
+      }
+
+      function updateMusicUI() {
+        const musicBar = document.getElementById('musicBar');
+        const playIcon = document.getElementById('musicPlayIcon');
+        const pauseIcon = document.getElementById('musicPauseIcon');
+        const titleEl = document.getElementById('trackTitleDisplay');
+        const subEl = document.getElementById('trackSubDisplay');
+
+        if (state.tracks.length > 0) {
+          const track = state.tracks[currentTrackIndex % state.tracks.length];
+          titleEl.textContent = track.name;
+          subEl.textContent = `Track ${(currentTrackIndex % state.tracks.length) + 1} of ${state.tracks.length}`;
+        } else {
+          titleEl.textContent = 'Birthday Chimes Melody ✨';
+          subEl.textContent = isMusicPlaying ? 'Playing gentle chimes...' : 'Built-in celebration tune';
+        }
+
+        if (isMusicPlaying && isSoundEnabled) {
+          musicBar.classList.add('playing');
+          playIcon.style.display = 'none';
+          pauseIcon.style.display = 'block';
+        } else {
+          musicBar.classList.remove('playing');
+          playIcon.style.display = 'block';
+          pauseIcon.style.display = 'none';
+        }
+      }
+
+      function startMusicPlayback() {
+        ensureAudioContext();
+        isSoundEnabled = true;
+        isMusicPlaying = true;
+        updateSoundButtonUI();
+
+        if (state.tracks.length > 0) {
+          stopBuiltInMelody();
+          const track = state.tracks[currentTrackIndex % state.tracks.length];
+          if (bgAudioPlayer.src !== track.dataUrl) {
+            bgAudioPlayer.src = track.dataUrl;
+          }
+          bgAudioPlayer.play().catch(() => {});
+        } else {
+          bgAudioPlayer.pause();
+          stopBuiltInMelody();
+          playBuiltInMelodyStep();
+        }
+        updateMusicUI();
+      }
+
+      function pauseMusicPlayback() {
+        isMusicPlaying = false;
+        bgAudioPlayer.pause();
+        stopBuiltInMelody();
+        updateMusicUI();
+      }
+
+      bgAudioPlayer.addEventListener('ended', () => {
+        if (state.tracks.length > 0) {
+          currentTrackIndex = (currentTrackIndex + 1) % state.tracks.length;
+          startMusicPlayback();
+        }
+      });
+
+      function updateSoundButtonUI() {
+        const btn = document.getElementById('globalSoundBtn');
+        const onIcon = document.getElementById('soundIconOn');
+        const offIcon = document.getElementById('soundIconOff');
+        if (isSoundEnabled) {
+          btn.classList.add('sound-active');
+          onIcon.style.display = 'block';
+          offIcon.style.display = 'none';
+        } else {
+          btn.classList.remove('sound-active');
+          onIcon.style.display = 'none';
+          offIcon.style.display = 'block';
+        }
+      }
+
+      /* ----------------------------------------------------------------------
+         E. HTML5 CANVAS 1: SAKURA CHERRY BLOSSOMS ENGINE
+         ---------------------------------------------------------------------- */
+      const sakuraCanvas = document.getElementById('sakuraCanvas');
+      const sCtx = sakuraCanvas.getContext('2d');
+      let petals = [];
+
+      function resizeCanvases() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        sakuraCanvas.width = window.innerWidth * dpr;
+        sakuraCanvas.height = window.innerHeight * dpr;
+        sCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        fwCanvas.width = window.innerWidth * dpr;
+        fwCanvas.height = window.innerHeight * dpr;
+        fCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      class SakuraPetal {
+        constructor(randomY = true) {
+          this.reset(randomY);
+        }
+        reset(randomY = false) {
+          this.x = Math.random() * window.innerWidth;
+          this.y = randomY ? Math.random() * window.innerHeight : -20;
+          this.size = 6 + Math.random() * 8;
+          this.speedY = 0.75 + Math.random() * 1.35;
+          this.speedX = -0.5 + Math.random() * 1.0;
+          this.angle = Math.random() * Math.PI * 2;
+          this.spin = (Math.random() - 0.5) * 0.04;
+          this.swayOffset = Math.random() * Math.PI * 2;
+          this.opacity = 0.55 + Math.random() * 0.4;
+          const hues = ['#ffb7d5', '#ff8fab', '#ffc8dd', '#ffe5ec'];
+          this.color = hues[Math.floor(Math.random() * hues.length)];
+        }
+        update(time) {
+          this.y += this.speedY;
+          this.x += this.speedX + Math.sin(time * 0.0015 + this.swayOffset) * 0.65;
+          this.angle += this.spin;
+          if (this.y > window.innerHeight + 25 || this.x < -30 || this.x > window.innerWidth + 30) {
+            this.reset(false);
+          }
+        }
+        draw(ctx) {
+          ctx.save();
+          ctx.translate(this.x, this.y);
+          ctx.rotate(this.angle);
+          ctx.scale(1, 0.65 + Math.sin(this.angle * 2) * 0.25);
+          ctx.globalAlpha = this.opacity;
+          ctx.fillStyle = this.color;
+          ctx.beginPath();
+          ctx.moveTo(0, -this.size);
+          ctx.bezierCurveTo(this.size, -this.size * 0.6, this.size * 0.8, this.size * 0.8, 0, this.size);
+          ctx.bezierCurveTo(-this.size * 0.8, this.size * 0.8, -this.size, -this.size * 0.6, 0, -this.size);
+          ctx.fill();
+          ctx.restore();
+        }
+      }
+
+      function syncSakuraPetals() {
+        const target = Number(state.sakuraCount) || 45;
+        while (petals.length < target) petals.push(new SakuraPetal(true));
+        if (petals.length > target) petals.length = target;
+      }
+
+      /* ----------------------------------------------------------------------
+         F. HTML5 CANVAS 2: SKY-SHOT FIRECRACKERS & SPARK BURSTS ENGINE
+         ---------------------------------------------------------------------- */
+      const fwCanvas = document.getElementById('fireworksCanvas');
+      const fCtx = fwCanvas.getContext('2d');
+      let rockets = [];
+      let sparks = [];
+      let autoFireworksActive = false;
+      let autoFireworkTimer = null;
+
+      const FW_COLORS = [
+        ['#ff5ca8', '#ffd166'],
+        ['#4cc9f0', '#b5179e'],
+        ['#ffd166', '#ff9f1c'],
+        ['#80ffdb', '#ff70a6'],
+        ['#c77dff', '#ffffff']
+      ];
+
+      class SkyRocket {
+        constructor() {
+          const w = window.innerWidth;
+          const h = window.innerHeight;
+          this.x = w * (0.15 + Math.random() * 0.7);
+          this.y = h + 10;
+          this.targetY = h * (0.14 + Math.random() * 0.34);
+          this.vx = (Math.random() - 0.5) * 2.2;
+          this.vy = -(8.5 + Math.random() * 3.8);
+          this.trail = [];
+          this.palette = FW_COLORS[Math.floor(Math.random() * FW_COLORS.length)];
+          this.exploded = false;
+          playFireworkSound('launch');
+        }
+        update() {
+          this.trail.push({ x: this.x, y: this.y });
+          if (this.trail.length > 10) this.trail.shift();
+
+          this.x += this.vx;
+          this.y += this.vy;
+          this.vy += 0.11; // gravity
+
+          if (this.vy >= -1.2 || this.y <= this.targetY) {
+            this.exploded = true;
+            this.explode();
+          }
+        }
+        explode() {
+          playFireworkSound('burst');
+          const count = window.innerWidth < 500 ? 52 : 76;
+          const pattern = Math.random();
+          for (let i = 0; i < count; i++) {
+            const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.12;
+            const speed = pattern > 0.3
+              ? (1.8 + Math.random() * 4.4)
+              : (3.6 + Math.random() * 0.7); // Ring burst
+            const color = i % 2 === 0 ? this.palette[0] : this.palette[1];
+            sparks.push(new FireworkSpark(this.x, this.y, Math.cos(angle) * speed, Math.sin(angle) * speed, color));
+          }
+        }
+        draw(ctx) {
+          for (let i = 0; i < this.trail.length; i++) {
+            const pt = this.trail[i];
+            ctx.globalAlpha = i / this.trail.length;
+            ctx.fillStyle = '#ffd166';
+            ctx.beginPath();
+            ctx.arc(pt.x, pt.y, 2.2, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.globalAlpha = 1;
+        }
+      }
+
+      class FireworkSpark {
+        constructor(x, y, vx, vy, color) {
+          this.x = x;
+          this.y = y;
+          this.vx = vx;
+          this.vy = vy;
+          this.color = color;
+          this.alpha = 1;
+          this.decay = 0.014 + Math.random() * 0.014;
+          this.size = 1.8 + Math.random() * 1.8;
+        }
+        update() {
+          this.vx *= 0.965;
+          this.vy *= 0.965;
+          this.vy += 0.055; // gravity droop
+          this.x += this.vx;
+          this.y += this.vy;
+          this.alpha -= this.decay;
+        }
+        draw(ctx) {
+          if (this.alpha <= 0) return;
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, this.alpha);
+          ctx.fillStyle = this.color;
+          ctx.shadowBlur = 10;
+          ctx.shadowColor = this.color;
+          ctx.beginPath();
+          ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+      }
+
+      function launchSkyShotSalvo(count = 3) {
+        for (let i = 0; i < count; i++) {
+          setTimeout(() => {
+            rockets.push(new SkyRocket());
+          }, i * 260);
+        }
+      }
+
+      function startContinuousSkyShots() {
+        stopContinuousSkyShots();
+        autoFireworksActive = true;
+        const salvoSize = state.fireworkIntensity === 'high' ? 3 : (state.fireworkIntensity === 'medium' ? 2 : 1);
+        const intervalMs = state.fireworkIntensity === 'high' ? 1400 : (state.fireworkIntensity === 'medium' ? 2100 : 3000);
+
+        launchSkyShotSalvo(salvoSize);
+        autoFireworkTimer = setInterval(() => {
+          if (autoFireworksActive) {
+            launchSkyShotSalvo(salvoSize);
+          }
+        }, intervalMs);
+      }
+
+      function stopContinuousSkyShots() {
+        autoFireworksActive = false;
+        clearInterval(autoFireworkTimer);
+        autoFireworkTimer = null;
+      }
+
+      /* Main Animation Loop */
+      function animationLoop(time) {
+        // 1. Update & draw Sakura blossoms
+        sCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        for (let i = 0; i < petals.length; i++) {
+          petals[i].update(time);
+          petals[i].draw(sCtx);
+        }
+
+        // 2. Update & draw Sky-Shot Firecrackers
+        fCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        for (let i = rockets.length - 1; i >= 0; i--) {
+          rockets[i].update();
+          rockets[i].draw(fCtx);
+          if (rockets[i].exploded) rockets.splice(i, 1);
+        }
+        for (let i = sparks.length - 1; i >= 0; i--) {
+          sparks[i].update();
+          sparks[i].draw(fCtx);
+          if (sparks[i].alpha <= 0) sparks.splice(i, 1);
+        }
+
+        requestAnimationFrame(animationLoop);
+      }
+
+      /* ----------------------------------------------------------------------
+         G. 3-STAGE OPENING SEQUENCE & SLIDESHOW CONTROLLER
+         ---------------------------------------------------------------------- */
+      let currentStage = 1;
+      let sequenceTimer = null;
+      let currentSlideIdx = 0;
+      let slideshowPlaying = true;
+      let slideshowTimer = null;
+
+      function renderStaggeredText(el, text) {
+        el.innerHTML = '';
+        const words = text.split(' ');
+        words.forEach((word, idx) => {
+          const span = document.createElement('span');
+          span.className = 'animated-word';
+          span.style.animationDelay = `${idx * 0.14}s`;
+          span.textContent = word + (idx < words.length - 1 ? '\u00A0' : '');
+          el.appendChild(span);
+        });
+      }
+
+      function goToStage(stageNum, autoAdvance = false) {
+        currentStage = stageNum;
+        clearTimeout(sequenceTimer);
+
+        document.querySelectorAll('.stage-view').forEach((el, idx) => {
+          el.classList.toggle('active', idx + 1 === stageNum);
+        });
+        document.querySelectorAll('.stage-dot').forEach((dot, idx) => {
+          dot.classList.toggle('active', idx + 1 === stageNum);
+        });
+
+        if (stageNum === 1) {
+          stopContinuousSkyShots();
+          renderStaggeredText(document.getElementById('stage1TextDisplay'), state.stage1Text);
+          if (autoAdvance) {
+            sequenceTimer = setTimeout(() => goToStage(2, true), state.stage1Duration * 1000);
+          }
+        } else if (stageNum === 2) {
+          // Immediately start sky-shot crackers when Happy Birthday message appears!
+          startContinuousSkyShots();
+          if (autoAdvance) {
+            sequenceTimer = setTimeout(() => goToStage(3, false), state.stage2Duration * 1000);
+          }
+        } else if (stageNum === 3) {
+          stopContinuousSkyShots();
+          // Launch one celebratory burst on entering slideshow
+          launchSkyShotSalvo(2);
+          startSlideshowTimer();
+        }
+      }
+
+      /* Slideshow Rendering & Touch Gestures */
+      function renderSlideshow() {
+        const container = document.getElementById('slidesContainer');
+        const thumbStrip = document.getElementById('ssThumbStrip');
+        const viewport = document.getElementById('ssViewport');
+        viewport.setAttribute('data-transition', state.slideTransition || 'fade');
+
+        const photos = state.photos.length > 0 ? state.photos : DEFAULT_SLIDES;
+        if (currentSlideIdx >= photos.length) currentSlideIdx = 0;
+
+        container.innerHTML = '';
+        thumbStrip.innerHTML = '';
+
+        photos.forEach((photo, idx) => {
+          const slide = document.createElement('div');
+          slide.className = 'slide-item' + (idx === currentSlideIdx ? ' active' : '');
+          slide.innerHTML = `
+            <img class="slide-media" src="${photo.src}" alt="${photo.caption || 'Memory'}" />
+            <div class="slide-caption-bar">
+              <p class="slide-caption-text">${photo.caption || ''}</p>
+            </div>
+          `;
+          container.appendChild(slide);
+
+          const thumb = document.createElement('button');
+          thumb.className = 'ss-thumb-dot' + (idx === currentSlideIdx ? ' active' : '');
+          thumb.setAttribute('aria-label', `Slide ${idx + 1}`);
+          thumb.innerHTML = `<img src="${photo.src}" alt="" />`;
+          thumb.addEventListener('click', () => {
+            showSlide(idx);
+            restartSlideshowTimer();
+          });
+          thumbStrip.appendChild(thumb);
+        });
+
+        updateSlideActiveClasses();
+      }
+
+      function updateSlideActiveClasses() {
+        const photos = state.photos.length > 0 ? state.photos : DEFAULT_SLIDES;
+        document.getElementById('slideCounter').textContent = `${currentSlideIdx + 1} / ${photos.length}`;
+
+        const slides = document.querySelectorAll('#slidesContainer .slide-item');
+        const thumbs = document.querySelectorAll('#ssThumbStrip .ss-thumb-dot');
+        slides.forEach((s, i) => s.classList.toggle('active', i === currentSlideIdx));
+        thumbs.forEach((t, i) => {
+          t.classList.toggle('active', i === currentSlideIdx);
+          if (i === currentSlideIdx) {
+            t.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+          }
+        });
+      }
+
+      function showSlide(index) {
+        const photos = state.photos.length > 0 ? state.photos : DEFAULT_SLIDES;
+        currentSlideIdx = (index + photos.length) % photos.length;
+        updateSlideActiveClasses();
+      }
+
+      function startSlideshowTimer() {
+        clearInterval(slideshowTimer);
+        if (!slideshowPlaying) return;
+        slideshowTimer = setInterval(() => {
+          if (currentStage === 3 && slideshowPlaying) {
+            showSlide(currentSlideIdx + 1);
+          }
+        }, (state.slideInterval || 4.5) * 1000);
+      }
+
+      function restartSlideshowTimer() {
+        if (slideshowPlaying) startSlideshowTimer();
+      }
+
+      // Touch Swipe on Slideshow Viewport
+      let touchStartX = 0;
+      const ssViewport = document.getElementById('ssViewport');
+      ssViewport.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+      }, { passive: true });
+
+      ssViewport.addEventListener('touchend', (e) => {
+        const diff = e.changedTouches[0].screenX - touchStartX;
+        if (Math.abs(diff) > 40) {
+          showSlide(diff < 0 ? currentSlideIdx + 1 : currentSlideIdx - 1);
+          restartSlideshowTimer();
+        }
+      }, { passive: true });
+
+      /* ----------------------------------------------------------------------
+         H. APPLY VISUAL CONFIGURATION & RENDER OWNER STUDIO LISTS
+         ---------------------------------------------------------------------- */
+      function applyAllSettingsToUI() {
+        // Wallpaper & Overlay
+        const customWpEl = document.getElementById('customWallpaper');
+        const auroraEl = document.getElementById('auroraBg');
+        if (state.useCustomWallpaper && state.customWallpaperData) {
+          customWpEl.style.backgroundImage = `url("${state.customWallpaperData}")`;
+          customWpEl.classList.add('active');
+          auroraEl.style.opacity = '0.15';
+        } else {
+          customWpEl.classList.remove('active');
+          auroraEl.style.opacity = '1';
+        }
+
+        document.documentElement.style.setProperty('--overlay-dim', (state.overlayDim / 100).toFixed(2));
+        document.getElementById('dimRangeInput').value = state.overlayDim;
+        document.getElementById('dimValueLabel').textContent = `${state.overlayDim}%`;
+
+        // Sakura & Fireworks
+        syncSakuraPetals();
+        document.getElementById('sakuraRangeInput').value = state.sakuraCount;
+        document.getElementById('sakuraValueLabel').textContent = `${state.sakuraCount} petals`;
+        document.getElementById('fireworkIntensitySelect').value = state.fireworkIntensity;
+        document.getElementById('slideTransitionSelect').value = state.slideTransition;
+
+        // Messages & Timings
+        document.getElementById('stage2TextDisplay').textContent = state.stage2Text;
+        document.getElementById('stage1Input').value = state.stage1Text;
+        document.getElementById('stage2Input').value = state.stage2Text;
+
+        document.getElementById('s1DurInput').value = state.stage1Duration;
+        document.getElementById('s1DurLabel').textContent = `${state.stage1Duration}s`;
+        document.getElementById('s2DurInput').value = state.stage2Duration;
+        document.getElementById('s2DurLabel').textContent = `${state.stage2Duration}s`;
+        document.getElementById('slideDurInput').value = state.slideInterval;
+        document.getElementById('slideDurLabel').textContent = `${state.slideInterval}s`;
+
+        renderSlideshow();
+        updateMusicUI();
+        renderOwnerLists();
+      }
+
+      function renderOwnerLists() {
+        // 1. Photos List
+        const photoList = document.getElementById('ownerPhotoList');
+        document.getElementById('photoCountLabel').textContent = state.photos.length;
+        photoList.innerHTML = '';
+
+        state.photos.forEach((photo, idx) => {
+          const row = document.createElement('div');
+          row.className = 'media-row';
+          row.innerHTML = `
+            <img class="media-thumb" src="${photo.src}" alt="" />
+            <div class="media-row-body">
+              <input type="text" class="text-input" style="padding:6px 8px;font-size:0.8rem;" value="${(photo.caption || '').replace(/"/g, '&quot;')}" placeholder="Slide caption..." />
+            </div>
+            <div class="media-row-actions">
+              <button class="sm-icon-btn" data-act="up" title="Move Up">↑</button>
+              <button class="sm-icon-btn" data-act="down" title="Move Down">↓</button>
+              <button class="sm-icon-btn" data-act="del" title="Delete" style="color:#fca5a5;">✕</button>
+            </div>
+          `;
+          const captionInput = row.querySelector('input');
+          captionInput.addEventListener('change', (e) => {
+            state.photos[idx].caption = e.target.value;
+            saveStateToDB();
+            renderSlideshow();
+          });
+
+          row.querySelector('[data-act="up"]').addEventListener('click', () => {
+            if (idx > 0) {
+              [state.photos[idx - 1], state.photos[idx]] = [state.photos[idx], state.photos[idx - 1]];
+              saveStateToDB();
+              applyAllSettingsToUI();
+            }
+          });
+          row.querySelector('[data-act="down"]').addEventListener('click', () => {
+            if (idx < state.photos.length - 1) {
+              [state.photos[idx + 1], state.photos[idx]] = [state.photos[idx], state.photos[idx + 1]];
+              saveStateToDB();
+              applyAllSettingsToUI();
+            }
+          });
+          row.querySelector('[data-act="del"]').addEventListener('click', () => {
+            state.photos.splice(idx, 1);
+            if (state.photos.length === 0) state.photos = JSON.parse(JSON.stringify(DEFAULT_SLIDES));
+            saveStateToDB();
+            applyAllSettingsToUI();
+            showToast('Slide removed');
+          });
+          photoList.appendChild(row);
+        });
+
+        // 2. Music Playlist
+        const musicList = document.getElementById('ownerMusicList');
+        document.getElementById('trackCountLabel').textContent = state.tracks.length;
+        musicList.innerHTML = '';
+
+        state.tracks.forEach((track, idx) => {
+          const row = document.createElement('div');
+          row.className = 'media-row';
+          row.innerHTML = `
+            <div class="media-thumb" style="display:flex;align-items:center;justify-content:center;font-size:1.3rem;">🎵</div>
+            <div class="media-row-body">
+              <div style="font-size:0.84rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${track.name}</div>
+              <div style="font-size:0.72rem;color:var(--text-muted);">${idx === currentTrackIndex ? 'Active Track' : 'Ready'}</div>
+            </div>
+            <div class="media-row-actions">
+              <button class="sm-icon-btn" data-act="play" title="Play Track">▶</button>
+              <button class="sm-icon-btn" data-act="del" title="Remove Track" style="color:#fca5a5;">✕</button>
+            </div>
+          `;
+          row.querySelector('[data-act="play"]').addEventListener('click', () => {
+            currentTrackIndex = idx;
+            startMusicPlayback();
+            renderOwnerLists();
+          });
+          row.querySelector('[data-act="del"]').addEventListener('click', () => {
+            state.tracks.splice(idx, 1);
+            if (currentTrackIndex >= state.tracks.length) currentTrackIndex = 0;
+            saveStateToDB();
+            updateMusicUI();
+            renderOwnerLists();
+            showToast('Song removed');
+          });
+          musicList.appendChild(row);
+        });
+      }
+
+      /* Compress uploaded images gracefully for smooth mobile IndexedDB & JSON storage */
+      function readAndOptimizeImage(file, maxDim = 1400) {
+        return new Promise((resolve) => {
+          const reader = new FileReader();
+          reader.onload = (e) => {
+            const img = new Image();
+            img.onload = () => {
+              let { width, height } = img;
+              if (width > maxDim || height > maxDim) {
+                const ratio = Math.min(maxDim / width, maxDim / height);
+                width = Math.round(width * ratio);
+                height = Math.round(height * ratio);
+              }
+              const canvas = document.createElement('canvas');
+              canvas.width = width;
+              canvas.height = height;
+              canvas.getContext('2d').drawImage(img, 0, 0, width, height);
+              resolve(canvas.toDataURL('image/jpeg', 0.85));
+            };
+            img.onerror = () => resolve(e.target.result);
+            img.src = e.target.result;
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      function readFileAsDataURL(file) {
+        return new Promise((resolve) => {
+          const reader = new FileReader();
+          reader.onload = (e) => resolve(e.target.result);
+          reader.readAsDataURL(file);
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         I. EVENT LISTENERS & OWNER STUDIO WIRING
+         ---------------------------------------------------------------------- */
+      function initEventListeners() {
+        // Stage navigation buttons & dots
+        document.querySelectorAll('.stage-dot').forEach((dot) => {
+          dot.addEventListener('click', () => goToStage(Number(dot.dataset.stage), false));
+        });
+        document.getElementById('toStage2Btn').addEventListener('click', () => {
+          if (!isSoundEnabled) startMusicPlayback();
+          goToStage(2, true);
+        });
+        document.getElementById('toStage3Btn').addEventListener('click', () => goToStage(3, false));
+        document.getElementById('boostFireworksBtn').addEventListener('click', () => {
+          if (!isSoundEnabled) { isSoundEnabled = true; updateSoundButtonUI(); }
+          launchSkyShotSalvo(4);
+        });
+        document.getElementById('replayBtn').addEventListener('click', () => {
+          goToStage(1, true);
+          showToast('Replaying celebration sequence ✨');
+        });
+
+        // First tap anywhere unlocks Web Audio seamlessly
+        document.body.addEventListener('pointerdown', function unlockFirstTap() {
+          if (!isSoundEnabled) {
+            startMusicPlayback();
+          }
+          document.body.removeEventListener('pointerdown', unlockFirstTap);
+        }, { once: true });
+
+        // Global Sound Toggle
+        document.getElementById('globalSoundBtn').addEventListener('click', () => {
+          isSoundEnabled = !isSoundEnabled;
+          updateSoundButtonUI();
+          if (isSoundEnabled) {
+            if (isMusicPlaying) startMusicPlayback();
+            showToast('Sound enabled 🔊');
+          } else {
+            bgAudioPlayer.pause();
+            stopBuiltInMelody();
+            updateMusicUI();
+            showToast('Sound muted 🔇');
+          }
+        });
+
+        // Slideshow Controls
+        document.getElementById('prevSlideBtn').addEventListener('click', () => {
+          showSlide(currentSlideIdx - 1);
+          restartSlideshowTimer();
+        });
+        document.getElementById('nextSlideBtn').addEventListener('click', () => {
+          showSlide(currentSlideIdx + 1);
+          restartSlideshowTimer();
+        });
+        document.getElementById('ssFireworkBtn').addEventListener('click', () => {
+          if (!isSoundEnabled) { isSoundEnabled = true; updateSoundButtonUI(); }
+          launchSkyShotSalvo(3);
+        });
+        document.getElementById('ssPlayPauseBtn').addEventListener('click', (e) => {
+          slideshowPlaying = !slideshowPlaying;
+          e.currentTarget.textContent = slideshowPlaying ? '⏸ Pause' : '▶ Play';
+          if (slideshowPlaying) startSlideshowTimer();
+          else clearInterval(slideshowTimer);
+        });
+
+        // Music Controls
+        document.getElementById('playPauseMusicBtn').addEventListener('click', () => {
+          if (isMusicPlaying && isSoundEnabled) pauseMusicPlayback();
+          else startMusicPlayback();
+        });
+        document.getElementById('prevTrackBtn').addEventListener('click', () => {
+          if (state.tracks.length > 0) {
+            currentTrackIndex = (currentTrackIndex - 1 + state.tracks.length) % state.tracks.length;
+            startMusicPlayback();
+          } else {
+            melodyStep = 0;
+            startMusicPlayback();
+          }
+        });
+        document.getElementById('nextTrackBtn').addEventListener('click', () => {
+          if (state.tracks.length > 0) {
+            currentTrackIndex = (currentTrackIndex + 1) % state.tracks.length;
+            startMusicPlayback();
+          } else {
+            melodyStep += 6;
+            startMusicPlayback();
+          }
+        });
+
+        // Owner Studio Open/Close & Tabs
+        const modal = document.getElementById('ownerModalBackdrop');
+        document.getElementById('openOwnerBtn').addEventListener('click', () => {
+          modal.classList.add('open');
+          modal.setAttribute('aria-hidden', 'false');
+          refreshJsonEditor();
+        });
+        document.getElementById('closeOwnerBtn').addEventListener('click', () => {
+          modal.classList.remove('open');
+          modal.setAttribute('aria-hidden', 'true');
+        });
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) {
+            modal.classList.remove('open');
+            modal.setAttribute('aria-hidden', 'true');
+          }
+        });
+
+        document.querySelectorAll('.tab-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+            document.querySelectorAll('.tab-pane').forEach((p) => p.classList.remove('active'));
+            btn.classList.add('active');
+            document.getElementById(btn.dataset.tab).classList.add('active');
+            if (btn.dataset.tab === 'tabJson') refreshJsonEditor();
+          });
+        });
+
+        // Owner Photo Upload
+        document.getElementById('photoUploadInput').addEventListener('change', async (e) => {
+          const files = Array.from(e.target.files || []);
+          if (!files.length) return;
+          showToast(`Adding ${files.length} photo(s)...`);
+
+          // Replace built-in placeholder slides if owner hasn't added custom photos yet
+          const hasOnlyDefaults = state.photos.every((p) => String(p.id).startsWith('def-'));
+          if (hasOnlyDefaults) state.photos = [];
+
+          for (const file of files) {
+            const dataUrl = await readAndOptimizeImage(file);
+            state.photos.push({
+              id: 'usr-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+              caption: 'Happy Birthday Khushi! 💖✨',
+              src: dataUrl
+            });
+          }
+          e.target.value = '';
+          await saveStateToDB();
+          applyAllSettingsToUI();
+          showToast('Photos added to slideshow! 📸');
+        });
+
+        document.getElementById('resetDefaultPhotosBtn').addEventListener('click', async () => {
+          state.photos = JSON.parse(JSON.stringify(DEFAULT_SLIDES));
+          await saveStateToDB();
+          applyAllSettingsToUI();
+          showToast('Restored default celebration slides');
+        });
+
+        // Owner Music Upload
+        document.getElementById('musicUploadInput').addEventListener('change', async (e) => {
+          const files = Array.from(e.target.files || []);
+          if (!files.length) return;
+          showToast(`Uploading ${files.length} song(s)...`);
+          for (const file of files) {
+            const dataUrl = await readFileAsDataURL(file);
+            state.tracks.push({
+              id: 'trk-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+              name: file.name.replace(/\.[^/.]+$/, ''),
+              dataUrl
+            });
+          }
+          e.target.value = '';
+          await saveStateToDB();
+          renderOwnerLists();
+          startMusicPlayback();
+          showToast('Music added & playing! 🎵');
+        });
+
+        // Wallpaper & FX Controls
+        document.getElementById('useAuroraBgBtn').addEventListener('click', async () => {
+          state.useCustomWallpaper = false;
+          await saveStateToDB();
+          applyAllSettingsToUI();
+          showToast('Switched to Animated Aurora Background 🌈');
+        });
+
+        document.getElementById('useCustomBgBtn').addEventListener('click', async () => {
+          if (!state.customWallpaperData) {
+            showToast('Please upload a wallpaper image first 🖼️');
+            return;
+          }
+          state.useCustomWallpaper = true;
+          await saveStateToDB();
+          applyAllSettingsToUI();
+          showToast('Custom Wallpaper Active 🖼️');
+        });
+
+        document.getElementById('wallpaperUploadInput').addEventListener('change', async (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          state.customWallpaperData = await readAndOptimizeImage(file, 1600);
+          state.useCustomWallpaper = true;
+          e.target.value = '';
+          await saveStateToDB();
+          applyAllSettingsToUI();
+          showToast('Custom wallpaper updated! 🖼️');
+        });
+
+        document.getElementById('dimRangeInput').addEventListener('input', (e) => {
+          state.overlayDim = Number(e.target.value);
+          document.documentElement.style.setProperty('--overlay-dim', (state.overlayDim / 100).toFixed(2));
+          document.getElementById('dimValueLabel').textContent = `${state.overlayDim}%`;
+        });
+        document.getElementById('dimRangeInput').addEventListener('change', saveStateToDB);
+
+        document.getElementById('sakuraRangeInput').addEventListener('input', (e) => {
+          state.sakuraCount = Number(e.target.value);
+          document.getElementById('sakuraValueLabel').textContent = `${state.sakuraCount} petals`;
+          syncSakuraPetals();
+        });
+        document.getElementById('sakuraRangeInput').addEventListener('change', saveStateToDB);
+
+        document.getElementById('fireworkIntensitySelect').addEventListener('change', (e) => {
+          state.fireworkIntensity = e.target.value;
+          saveStateToDB();
+          if (currentStage === 2) startContinuousSkyShots();
+        });
+
+        document.getElementById('slideTransitionSelect').addEventListener('change', (e) => {
+          state.slideTransition = e.target.value;
+          saveStateToDB();
+          renderSlideshow();
+        });
+
+        // Messages & Timings Sliders
+        document.getElementById('s1DurInput').addEventListener('input', (e) => {
+          document.getElementById('s1DurLabel').textContent = `${e.target.value}s`;
+        });
+        document.getElementById('s2DurInput').addEventListener('input', (e) => {
+          document.getElementById('s2DurLabel').textContent = `${e.target.value}s`;
+        });
+        document.getElementById('slideDurInput').addEventListener('input', (e) => {
+          document.getElementById('slideDurLabel').textContent = `${e.target.value}s`;
+        });
+
+        document.getElementById('saveMessagesBtn').addEventListener('click', async () => {
+          state.stage1Text = document.getElementById('stage1Input').value.trim() || defaultState.stage1Text;
+          state.stage2Text = document.getElementById('stage2Input').value.trim() || defaultState.stage2Text;
+          state.stage1Duration = Number(document.getElementById('s1DurInput').value);
+          state.stage2Duration = Number(document.getElementById('s2DurInput').value);
+          state.slideInterval = Number(document.getElementById('slideDurInput').value);
+
+          await saveStateToDB();
+          applyAllSettingsToUI();
+          if (currentStage === 1) renderStaggeredText(document.getElementById('stage1TextDisplay'), state.stage1Text);
+          restartSlideshowTimer();
+          showToast('Messages & timings saved! 💾');
+        });
+
+        // JSON Configuration Export / Import / Live Apply
+        function refreshJsonEditor() {
+          document.getElementById('jsonEditorTextarea').value = JSON.stringify(state, null, 2);
+        }
+
+        document.getElementById('refreshJsonBtn').addEventListener('click', () => {
+          refreshJsonEditor();
+          showToast('JSON view refreshed');
+        });
+
+        document.getElementById('exportJsonBtn').addEventListener('click', () => {
+          const jsonStr = JSON.stringify(state, null, 2);
+          const blob = new Blob([jsonStr], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'khushi-birthday-config.json';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          showToast('Exported khushi-birthday-config.json ⬇️');
+        });
+
+        document.getElementById('importJsonInput').addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = async (ev) => {
+            try {
+              const parsed = JSON.parse(ev.target.result);
+              state = { ...defaultState, ...parsed };
+              await saveStateToDB();
+              applyAllSettingsToUI();
+              refreshJsonEditor();
+              showToast('JSON configuration imported! ✅');
+            } catch (err) {
+              showToast('Invalid JSON file ❌');
+            }
+          };
+          reader.readAsText(file);
+          e.target.value = '';
+        });
+
+        document.getElementById('applyJsonBtn').addEventListener('click', async () => {
+          try {
+            const parsed = JSON.parse(document.getElementById('jsonEditorTextarea').value);
+            state = { ...defaultState, ...parsed };
+            await saveStateToDB();
+            applyAllSettingsToUI();
+            showToast('Applied live JSON updates! ✅');
+          } catch (err) {
+            showToast('JSON syntax error — please check formatting');
+          }
+        });
+
+        document.getElementById('copyJsonBtn').addEventListener('click', () => {
+          const area = document.getElementById('jsonEditorTextarea');
+          area.select();
+          document.execCommand('copy');
+          showToast('JSON copied to clipboard 📋');
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         J. BOOTSTRAP ON WINDOW LOAD
+         ---------------------------------------------------------------------- */
+      window.addEventListener('resize', resizeCanvases);
+
+      window.onload = async () => {
+        resizeCanvases();
+        const saved = await loadStateFromDB();
+        if (saved) {
+          state = { ...defaultState, ...saved };
+        }
+        applyAllSettingsToUI();
+        initEventListeners();
+
+        // Start Sakura & Sky-Shot animation loop
+        requestAnimationFrame(animationLoop);
+
+        // Begin automatic 3-stage birthday presentation
+        goToStage(1, true);
+      };
+    })();
+  </script>
+</body>
+</html>
